@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>QA Process & Toolchain — Avihs Builders</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      color: #172B4D;
+      line-height: 1.7;
+      max-width: 960px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+
+    h1 { font-size: 30px; color: #0052CC; border-bottom: 3px solid #0052CC; padding-bottom: 14px; margin-bottom: 8px; }
+    h2 { font-size: 21px; color: #172B4D; margin-top: 44px; border-bottom: 2px solid #DFE1E6; padding-bottom: 10px; }
+    h3 { font-size: 16px; color: #0052CC; margin-top: 28px; }
+    h4 { font-size: 14px; color: #344563; margin-top: 20px; margin-bottom: 6px; }
+
+    p { margin: 10px 0; }
+
+    .subtitle {
+      color: #6B778C;
+      font-size: 15px;
+      margin-top: 4px;
+      margin-bottom: 32px;
+    }
+
+    .toc {
+      background: #F4F5F7;
+      border: 1px solid #DFE1E6;
+      border-radius: 4px;
+      padding: 16px 20px;
+      margin: 24px 0;
+      display: inline-block;
+      min-width: 300px;
+    }
+    .toc h4 { margin: 0 0 10px 0; color: #172B4D; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .toc ol { margin: 0; padding-left: 20px; }
+    .toc li { margin: 5px 0; font-size: 13px; }
+    .toc a { color: #0052CC; text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+
+    .info-box {
+      background: #DEEBFF;
+      border-left: 4px solid #0052CC;
+      padding: 12px 16px;
+      border-radius: 0 4px 4px 0;
+      margin: 16px 0;
+      font-size: 13px;
+    }
+    .note-box {
+      background: #FFFAE6;
+      border-left: 4px solid #FF991F;
+      padding: 12px 16px;
+      border-radius: 0 4px 4px 0;
+      margin: 16px 0;
+      font-size: 13px;
+    }
+    .success-box {
+      background: #E3FCEF;
+      border-left: 4px solid #36B37E;
+      padding: 12px 16px;
+      border-radius: 0 4px 4px 0;
+      margin: 16px 0;
+      font-size: 13px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 13px;
+    }
+    th {
+      background: #0052CC;
+      color: #fff;
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 600;
+    }
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #DFE1E6;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #F4F5F7; }
+
+    code {
+      background: #F4F5F7;
+      border: 1px solid #DFE1E6;
+      border-radius: 3px;
+      padding: 1px 5px;
+      font-family: 'SFMono-Regular', Consolas, monospace;
+      font-size: 12px;
+      color: #BF2600;
+    }
+
+    pre {
+      background: #1B2638;
+      color: #CDD9E5;
+      border-radius: 6px;
+      padding: 16px 20px;
+      overflow-x: auto;
+      font-family: 'SFMono-Regular', Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.6;
+      margin: 16px 0;
+    }
+    pre .comment { color: #768390; }
+    pre .key     { color: #79C0FF; }
+    pre .val     { color: #A5D6FF; }
+    pre .str     { color: #A8FF78; }
+
+    .flow {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 0;
+      margin: 20px 0;
+    }
+    .flow-row {
+      display: flex;
+      align-items: center;
+    }
+    .flow-connector {
+      font-size: 20px;
+      color: #6B778C;
+      line-height: 1;
+      margin: 2px 0;
+      align-self: flex-end;
+      padding-right: 55px; /* center under last step box */
+    }
+    .flow-step {
+      background: #0052CC;
+      color: #fff;
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 4px;
+      text-align: center;
+      min-width: 110px;
+    }
+    .flow-arrow {
+      font-size: 20px;
+      color: #6B778C;
+      padding: 0 8px;
+    }
+
+    .pill {
+      display: inline-block;
+      background: #DEEBFF;
+      color: #0052CC;
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 2px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .card {
+      border: 1px solid #DFE1E6;
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .card h4 { margin: 0 0 8px 0; color: #0052CC; }
+    .card p  { margin: 0; font-size: 13px; color: #344563; }
+
+    ul li, ol li { margin: 6px 0; }
+
+    footer {
+      margin-top: 60px;
+      padding-top: 16px;
+      border-top: 1px solid #DFE1E6;
+      font-size: 12px;
+      color: #6B778C;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>QA Process & Toolchain Documentation</h1>
+  <p class="subtitle">Avihs Builders Website — How we test, what we use, and how it all connects</p>
+
+  <div class="toc">
+    <h4>Table of Contents</h4>
+    <ol>
+      <li><a href="#s0"> Getting Started (New Team Member Setup)</a></li>
+      <li><a href="#s1"> Why Testing Came Into Picture</a></li>
+      <li><a href="#s2"> Why We Chose Playwright</a></li>
+      <li><a href="#s3"> About Playwright</a></li>
+      <li><a href="#s4"> Usage of Claude Code</a></li>
+      <li><a href="#s5"> Playwright MCP Integration</a></li>
+      <li><a href="#s6"> End-to-End Workflow</a></li>
+      <li><a href="#s7"> Folder Structure</a></li>
+      <li><a href="#s8"> How to Run Tests</a></li>
+      <li><a href="#s9"> When a Test Fails</a></li>
+      <li><a href="#s10"> Adding Tests for a New Route</a></li>
+      <li><a href="#s11"> Glossary</a></li>
+    </ol>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <h2 id="s0">1. Getting Started — New Team Member Setup</h2>
+
+  <p>
+    If you are new to this project and want to run or contribute to the test suite, follow these steps
+    in order. You only need to do this once on a new machine.
+  </p>
+
+  <h3>Step 1 — Check Node.js</h3>
+  <p>Playwright requires <strong>Node.js version 18 or higher</strong>. Check your version:</p>
+  <pre>node -v
+<span class="comment"># Expected: v18.x.x or higher. If not, download from https://nodejs.org</span></pre>
+
+  <h3>Step 2 — Get the Project</h3>
+  <p>The test suite lives inside the <code>Avihs Builders Official</code> folder on the Desktop. Navigate to it:</p>
+  <pre>cd ~/Desktop/"Avihs Builders Official"</pre>
+
+  <h3>Step 3 — Install Dependencies</h3>
+  <pre>npm install
+<span class="comment"># Installs @playwright/test and all other listed packages</span></pre>
+
+  <h3>Step 4 — Install Playwright Browsers</h3>
+  <p>Playwright needs to download the actual browser binaries the first time:</p>
+  <pre>npx playwright install chromium
+<span class="comment"># Only Chromium is needed — the config runs tests on Desktop Chrome only</span></pre>
+
+  <h3>Step 5 — Install Claude Code (for exploration only)</h3>
+  <p>Claude Code is only needed if you want to explore the site or write new tests with AI assistance.
+  It is <em>not</em> required to run the existing test suite.</p>
+  <pre>npm install -g @anthropic-ai/claude-code
+<span class="comment"># Then register the Playwright MCP server:</span>
+claude mcp add playwright npx @playwright/mcp@latest</pre>
+
+  <h3>Step 6 — Run All Tests</h3>
+  <pre>npx playwright test
+<span class="comment"># Runs all 302 tests against the live site (avihsbuilder.com)</span>
+<span class="comment"># Takes ~3–5 minutes to complete</span></pre>
+
+  <div class="success-box">
+    <strong>You're set up.</strong> After this, any team member can run <code>npx playwright test</code>
+    from the project folder at any time to verify the full site.
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <h2 id="s1">2. Why Testing Came Into Picture</h2>
+
+  <p>
+    The Avihs Builders website (<strong>avihsbuilder.com</strong>) is a customer-facing real estate
+    platform where potential buyers discover plots, review project details, and submit enquiries.
+    Any broken link, invisible content, or malfunctioning form directly impacts sales leads and
+    brand trust.
+  </p>
+
+  <p>
+    As the website grew to six routes with dynamic content, theme toggling, external integrations
+    (Google Maps, tel:, mailto:), and legal pages — manual browser testing became error-prone
+    and time-consuming. Key concerns that triggered the need for automated testing:
+  </p>
+
+  <ul>
+    <li><strong>Content regressions</strong> — a text change or CMS update could silently break a section heading or link href</li>
+    <li><strong>Navigation integrity</strong> — all CTAs and nav links must route correctly on every page</li>
+    <li><strong>Legal page accuracy</strong> — Privacy Policy and Terms pages must be complete and correct</li>
+    <li><strong>Performance baseline</strong> — load times directly affect bounce rate and SEO ranking</li>
+    <li><strong>Theme correctness</strong> — the day/night toggle must not break readability on any route</li>
+    <li><strong>Form functionality</strong> — the contact form is the primary lead capture mechanism</li>
+  </ul>
+
+  <div class="note-box">
+    <strong>Trigger point:</strong> During a manual review, it was discovered that the Privacy Policy
+    and Terms pages became nearly unreadable in night mode — a bug that had gone unnoticed.
+    This confirmed the need for systematic, repeatable automated testing.
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <h2 id="s2">3. Why We Chose Playwright</h2>
+
+  <p>
+    Several testing tools were considered. Playwright was selected for the following reasons:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Criteria</th>
+        <th>Playwright</th>
+        <th>Cypress</th>
+        <th>Selenium</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Browser support</td>
+        <td>Chromium, Firefox, WebKit</td>
+        <td>Chromium only (limited)</td>
+        <td>All browsers</td>
+      </tr>
+      <tr>
+        <td>Setup complexity</td>
+        <td>Minimal — one npm install</td>
+        <td>Moderate</td>
+        <td>High (drivers, configs)</td>
+      </tr>
+      <tr>
+        <td>MCP / AI tool support</td>
+        <td>✓ Official MCP server available</td>
+        <td>✗ No MCP support</td>
+        <td>✗ No MCP support</td>
+      </tr>
+      <tr>
+        <td>Auto-wait (flake prevention)</td>
+        <td>✓ Built-in</td>
+        <td>✓ Built-in</td>
+        <td>✗ Manual waits required</td>
+      </tr>
+      <tr>
+        <td>Accessibility snapshot</td>
+        <td>✓ Full ARIA tree available</td>
+        <td>✗ Limited</td>
+        <td>✗ Not built-in</td>
+      </tr>
+      <tr>
+        <td>Navigation Timing API access</td>
+        <td>✓ Via page.evaluate()</td>
+        <td>✓ Limited</td>
+        <td>✓ Via JS execution</td>
+      </tr>
+      <tr>
+        <td>HTML test reports</td>
+        <td>✓ Built-in</td>
+        <td>✓ Built-in</td>
+        <td>✗ Requires third-party</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="success-box">
+    <strong>Key deciding factor:</strong> Playwright has an official MCP (Model Context Protocol) server,
+    which allows Claude Code to directly control a real browser — navigate pages, take snapshots,
+    interact with elements, and evaluate JavaScript — all within a single AI-assisted conversation.
+    No other tool offers this level of AI integration out of the box.
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <h2 id="s3">4. About Playwright</h2>
+
+  <p>
+    <strong>Playwright</strong> is an open-source browser automation framework developed and maintained
+    by Microsoft. It is designed for reliable, fast, and capable end-to-end testing of modern web applications.
+  </p>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>Cross-Browser</h4>
+      <p>Runs tests on Chromium (Chrome/Edge), Firefox, and WebKit (Safari) with a single API.</p>
+    </div>
+    <div class="card">
+      <h4>Auto-Wait</h4>
+      <p>Automatically waits for elements to be visible, stable, and interactable before acting — eliminating flaky tests.</p>
+    </div>
+    <div class="card">
+      <h4>ARIA Snapshots</h4>
+      <p>Captures the full accessibility tree of a page — headings, roles, labels, links — enabling robust, selector-free assertions.</p>
+    </div>
+    <div class="card">
+      <h4>Network Control</h4>
+      <p>Intercept, mock, or assert on HTTP requests. Monitor console errors and warnings during test runs.</p>
+    </div>
+    <div class="card">
+      <h4>Trace & Screenshots</h4>
+      <p>On failure, automatically captures screenshots and a full trace file that can be replayed step-by-step.</p>
+    </div>
+    <div class="card">
+      <h4>HTML Reports</h4>
+      <p>Generates rich HTML test reports with pass/fail breakdown, timings, and attached screenshots.</p>
+    </div>
+  </div>
+
+  <h3>Core Concepts Used in This Project</h3>
+
+  <table>
+    <thead>
+      <tr><th>Concept</th><th>How We Used It</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>page.goto()</code></td>
+        <td>Navigate to each route before every test via <code>test.beforeEach</code></td>
+      </tr>
+      <tr>
+        <td><code>getByRole()</code></td>
+        <td>Select elements by ARIA role (link, button, heading, navigation) — resilient to CSS changes</td>
+      </tr>
+      <tr>
+        <td><code>getByText()</code></td>
+        <td>Assert visible text content on the page (stats, labels, copy)</td>
+      </tr>
+      <tr>
+        <td><code>getByPlaceholder()</code></td>
+        <td>Target form inputs by their placeholder text on the contact page</td>
+      </tr>
+      <tr>
+        <td><code>expect().toBeVisible()</code></td>
+        <td>Assert elements are rendered and visible in the viewport</td>
+      </tr>
+      <tr>
+        <td><code>expect().toHaveURL()</code></td>
+        <td>Verify navigation landed on the correct route after a click</td>
+      </tr>
+      <tr>
+        <td><code>expect().toHaveAttribute()</code></td>
+        <td>Check href values on links and data-theme on the html element</td>
+      </tr>
+      <tr>
+        <td><code>page.evaluate()</code></td>
+        <td>Execute JavaScript in the browser context — used for font checking and Navigation Timing API</td>
+      </tr>
+      <tr>
+        <td><code>context.waitForEvent('page')</code></td>
+        <td>Detect and capture new tabs opened by external links (Google Maps)</td>
+      </tr>
+      <tr>
+        <td><code>el.evaluate()</code></td>
+        <td>Read computed CSS styles (color, font-family) for contrast and font verification</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <h2 id="s4">5. Usage of Claude Code</h2>
+
+  <p>
+    <strong>Claude Code</strong> is Anthropic's official CLI tool that brings an AI assistant
+    directly into the terminal and development environment. In this project, Claude Code served
+    as the primary driver of the entire QA process — from exploration to test writing to execution.
+  </p>
+
+  <h3>What Claude Code Did in This Project</h3>
+
+  <ul>
+    <li><strong>Website exploration</strong> — used the Playwright MCP to navigate every route, capture accessibility snapshots, and take full-page screenshots to understand the page structure before writing a single test</li>
+    <li><strong>Test authoring</strong> — generated complete, production-quality Playwright test files for all 6 routes (UI + functional) based on what it observed on the live site</li>
+    <li><strong>Test execution</strong> — ran tests via terminal commands (<code>npx playwright test</code>) and interpreted results in real time</li>
+    <li><strong>Debugging</strong> — identified strict mode violations (multiple elements matching a locator), fixed them immediately, and re-ran tests to confirm resolution</li>
+    <li><strong>Bug discovery</strong> — spotted bugs that were not covered by tests (e.g. night mode contrast failure from a screenshot, wrong domain in Terms copy by reading page content)</li>
+    <li><strong>Documentation</strong> — generated this document and the QA Test Report automatically</li>
+  </ul>
+
+  <div class="info-box">
+    <strong>Key advantage:</strong> Claude Code eliminated the need to manually write boilerplate test code.
+    It read the live page, understood the structure, and produced accurate, passing tests in one shot —
+    reducing the test authoring time from days to a single conversation.
+  </div>
+
+  <h3>Claude Code CLI — How It Works</h3>
+  <p>Claude Code runs in the terminal. You describe what you want in plain English, and it uses its available tools to carry out the task:</p>
+
+  <pre><span class="comment"># Start Claude Code in your project directory</span>
+claude
+
+<span class="comment"># Example conversation that produced this entire test suite:</span>
+<span class="str">You:   "Test the /about page — UI first, then functional"</span>
+<span class="str">Claude: [navigates to page, reads snapshot, writes tests, runs them, fixes failures]</span></pre>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <h2 id="s5">6. Playwright MCP Integration</h2>
+
+  <h3>What is MCP?</h3>
+  <p>
+    <strong>MCP (Model Context Protocol)</strong> is an open standard developed by Anthropic that
+    allows AI models to securely connect to external tools and data sources. It acts as a bridge
+    between Claude and real-world systems — in this case, a live browser.
+  </p>
+
+  <h3>What is the Playwright MCP Server?</h3>
+  <p>
+    The <strong>Playwright MCP Server</strong> (<code>@playwright/mcp</code>) is an official
+    Playwright package that exposes browser control as MCP tools. When connected to Claude Code,
+    it gives Claude the ability to:
+  </p>
+
+  <ul>
+    <li>Navigate to URLs in a real Chromium browser</li>
+    <li>Capture full accessibility snapshots (ARIA tree) of any page</li>
+    <li>Take screenshots (viewport or full-page)</li>
+    <li>Click, type, fill forms, press keys</li>
+    <li>Evaluate JavaScript in the browser context</li>
+    <li>Monitor console messages and network requests</li>
+    <li>Handle new tabs and dialogs</li>
+  </ul>
+
+  <h3>How the Integration Works</h3>
+
+  <p>
+    The Playwright MCP server is configured in Claude Code's settings file
+    (<code>~/.claude/settings.json</code> or <code>.claude/settings.json</code>).
+    Once configured, Claude Code automatically starts the MCP server when a session begins,
+    and the browser tools become available as first-class capabilities within the conversation.
+  </p>
+
+  <h4>Installation &amp; Management</h4>
+  <p>
+    The Playwright MCP server is registered using the <code>claude mcp</code> CLI command.
+    Claude Code stores the configuration internally — no manual edits to <code>settings.json</code> are needed.
+  </p>
+  <pre><span class="comment"># Register the Playwright MCP server</span>
+claude mcp add playwright npx @playwright/mcp@latest
+
+<span class="comment"># Verify it is connected and healthy</span>
+claude mcp list
+
+<span class="comment"># Remove it if no longer needed</span>
+claude mcp remove playwright</pre>
+
+  <h4>Configuration (settings.json)</h4>
+  <p>Alternatively, the server can be configured manually via <code>~/.claude/settings.json</code>:</p>
+  <pre>{
+  <span class="key">"mcpServers"</span>: {
+    <span class="key">"playwright"</span>: {
+      <span class="key">"command"</span>: <span class="str">"npx"</span>,
+      <span class="key">"args"</span>: [<span class="str">"@playwright/mcp@latest"</span>]
+    }
+  }
+}</pre>
+
+  <h4>Available MCP Browser Tools (used in this project)</h4>
+  <table>
+    <thead>
+      <tr><th>Tool</th><th>What It Does</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>browser_navigate</code></td><td>Navigate to a URL and wait for page load</td></tr>
+      <tr><td><code>browser_snapshot</code></td><td>Return full ARIA accessibility tree of the current page</td></tr>
+      <tr><td><code>browser_take_screenshot</code></td><td>Capture viewport or full-page screenshot</td></tr>
+      <tr><td><code>browser_click</code></td><td>Click an element by its ARIA reference</td></tr>
+      <tr><td><code>browser_fill_form</code></td><td>Fill form fields</td></tr>
+      <tr><td><code>browser_evaluate</code></td><td>Run JavaScript in the browser and return results</td></tr>
+      <tr><td><code>browser_console_messages</code></td><td>Read browser console output (errors, warnings)</td></tr>
+      <tr><td><code>browser_network_requests</code></td><td>Inspect network activity</td></tr>
+    </tbody>
+  </table>
+
+  <div class="info-box">
+    <strong>Important distinction:</strong> The Playwright MCP server is used for <em>live exploration</em>
+    of the website within the Claude Code conversation. The <em>test scripts</em> use the standard
+    <code>@playwright/test</code> package and run independently via <code>npx playwright test</code>.
+    Both use Playwright under the hood but serve different purposes.
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <h2 id="s6">7. End-to-End Workflow</h2>
+
+  <p>Here is the exact process followed for each route in this project:</p>
+
+  <div class="flow">
+    <div class="flow-row">
+      <div class="flow-step">1. Open Claude Code</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">2. Navigate to Route (MCP)</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">3. Snapshot Page (MCP)</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">4. Write UI Tests</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">5. Run Tests</div>
+    </div>
+    <div class="flow-connector">↓</div>
+    <div class="flow-row">
+      <div class="flow-step">6. Fix Failures</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">7. Write Functional Tests</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">8. Run Tests</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">9. Document Bugs</div>
+    </div>
+  </div>
+
+  <h3>Step-by-Step Detail</h3>
+
+  <table>
+    <thead>
+      <tr><th>Step</th><th>Tool Used</th><th>What Happens</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1. Explore page</td>
+        <td>Playwright MCP <code>browser_navigate</code> + <code>browser_snapshot</code></td>
+        <td>Claude navigates to the live route and reads the full ARIA tree — every heading, link, button, form field, and text node</td>
+      </tr>
+      <tr>
+        <td>2. Screenshot</td>
+        <td>Playwright MCP <code>browser_take_screenshot</code></td>
+        <td>Full-page screenshot saved to the project folder for visual reference</td>
+      </tr>
+      <tr>
+        <td>3. Write UI tests</td>
+        <td>Claude Code (Write tool)</td>
+        <td>Test file created covering page title, navbar, all sections, CTAs, and footer — based on what was observed in the snapshot</td>
+      </tr>
+      <tr>
+        <td>4. Run UI tests</td>
+        <td>Terminal — <code>npx playwright test</code></td>
+        <td>Tests run against the live site. Failures are analysed (strict mode violations, timing issues) and fixed immediately</td>
+      </tr>
+      <tr>
+        <td>5. Write functional tests</td>
+        <td>Claude Code (Write tool)</td>
+        <td>Interaction tests created — clicks, form input, theme toggle, external links, navigation</td>
+      </tr>
+      <tr>
+        <td>6. Run functional tests</td>
+        <td>Terminal — <code>npx playwright test</code></td>
+        <td>All interactions verified against the live site</td>
+      </tr>
+      <tr>
+        <td>7. Bug capture</td>
+        <td>MCP screenshots + <code>browser_evaluate</code></td>
+        <td>Visual bugs (contrast, fonts) confirmed by screenshot and computed style evaluation. Content bugs spotted by reading page text</td>
+      </tr>
+      <tr>
+        <td>8. Document</td>
+        <td>Claude Code (Write tool)</td>
+        <td>QA Test Report and this Process Document generated as HTML files ready for Confluence</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <h2 id="s7">8. Folder Structure</h2>
+
+  <pre><span class="str">Desktop/Avihs Builders Official/</span>
+│
+├── <span class="key">playwright.config.js</span>        <span class="comment"># Playwright configuration (base URL, browser, retries)</span>
+├── <span class="key">package.json</span>                <span class="comment"># npm scripts to run tests by step or by tag</span>
+│
+├── <span class="key">tests/</span>
+│   ├── <span class="val">_template/</span>              <span class="comment"># Template files — excluded from test runs</span>
+│   │   ├── ui.test.js
+│   │   └── functional.test.js
+│   │
+│   ├── <span class="val">step-01-home/</span>
+│   │   ├── ui.test.js          <span class="comment"># 38 UI tests for /</span>
+│   │   └── functional.test.js  <span class="comment"># 22 functional tests for /</span>
+│   │
+│   ├── <span class="val">step-02-about/</span>
+│   │   ├── ui.test.js          <span class="comment"># 38 UI tests for /about</span>
+│   │   └── functional.test.js  <span class="comment"># 16 functional tests for /about</span>
+│   │
+│   ├── <span class="val">step-03-projects/</span>
+│   │   ├── ui.test.js          <span class="comment"># 40 UI tests for /projects</span>
+│   │   └── functional.test.js  <span class="comment"># 17 functional tests for /projects</span>
+│   │
+│   ├── <span class="val">step-04-privacy-policy/</span>
+│   │   ├── ui.test.js          <span class="comment"># 24 UI tests for /privacy-policy</span>
+│   │   └── functional.test.js  <span class="comment"># 15 functional tests for /privacy-policy</span>
+│   │
+│   ├── <span class="val">step-05-terms/</span>
+│   │   ├── ui.test.js          <span class="comment"># 24 UI tests for /terms</span>
+│   │   └── functional.test.js  <span class="comment"># 15 functional tests for /terms</span>
+│   │
+│   ├── <span class="val">step-06-contact/</span>
+│   │   ├── ui.test.js          <span class="comment"># 30 UI tests for /contact</span>
+│   │   └── functional.test.js  <span class="comment"># 23 functional tests for /contact</span>
+│   │
+│   └── <span class="val">performance/</span>
+│       └── load-time.test.js   <span class="comment"># Landing page load time test</span>
+│
+├── <span class="key">QA-Test-Report.html</span>         <span class="comment"># Test results document (Confluence)</span>
+└── <span class="key">QA-Process-Document.html</span>    <span class="comment"># This document (Confluence)</span></pre>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <h2 id="s8">9. How to Run Tests</h2>
+
+  <h3>Prerequisites</h3>
+  <pre><span class="comment"># Navigate to the project folder</span>
+cd ~/Desktop/"Avihs Builders Official"
+
+<span class="comment"># Install dependencies (first time only)</span>
+npm install</pre>
+
+  <h3>Run Commands</h3>
+  <table>
+    <thead>
+      <tr><th>Command</th><th>What It Runs</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>npx playwright test</code></td>
+        <td>All 302 tests across all routes</td>
+      </tr>
+      <tr>
+        <td><code>npx playwright test --grep @ui</code></td>
+        <td>UI tests only (all routes)</td>
+      </tr>
+      <tr>
+        <td><code>npx playwright test --grep @functional</code></td>
+        <td>Functional tests only (all routes)</td>
+      </tr>
+      <tr>
+        <td><code>npx playwright test tests/step-01-home/</code></td>
+        <td>All tests for the home page only</td>
+      </tr>
+      <tr>
+        <td><code>npx playwright test tests/performance/</code></td>
+        <td>Load time performance test</td>
+      </tr>
+      <tr>
+        <td><code>npx playwright show-report</code></td>
+        <td>Open the HTML test report in browser</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>How Confluence Gets Updated</h3>
+  <p>
+    At the end of each test session, Claude Code generates an updated HTML report document.
+    The process to publish to Confluence is:
+  </p>
+  <ol>
+    <li>Open <code>QA-Test-Report.html</code> in the browser</li>
+    <li>Select All (<code>Cmd+A</code>) → Copy (<code>Cmd+C</code>)</li>
+    <li>In Confluence, create or open the target page and paste (<code>Cmd+V</code>) — tables, colours, and formatting are preserved</li>
+    <li>Publish the page</li>
+  </ol>
+
+  <div class="success-box">
+    <strong>No plugins required.</strong> Confluence's rich-text editor accepts pasted HTML content
+    including formatted tables and styled text natively — no special import tools needed.
+  </div>
+
+  <h3>Tags Used for Test Organisation</h3>
+  <p>Every test is tagged so it can be run in isolation:</p>
+  <span class="pill">@ui</span>
+  <span class="pill">@functional</span>
+  <span class="pill">@BUG</span>
+  <p style="margin-top:10px; font-size:13px; color:#6B778C;">
+    Example: <code>npx playwright test --grep @BUG</code> runs only the tests that document confirmed bugs.
+  </p>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <h2 id="s9">10. When a Test Fails</h2>
+
+  <p>
+    Tests run against the live website. A failure means either a <strong>real bug was found</strong>,
+    the <strong>website content changed</strong> and the test needs updating, or it was a
+    <strong>temporary network issue</strong>. Here is how to tell the difference and what to do.
+  </p>
+
+  <h3>Step 1 — Open the HTML Report</h3>
+  <pre>npx playwright show-report
+<span class="comment"># Opens a browser tab showing which tests passed, which failed, and why</span></pre>
+  <p>Click on a failing test to see the exact error message, the line that failed, and any screenshot that was captured.</p>
+
+  <h3>Step 2 — Identify the Failure Type</h3>
+  <table>
+    <thead>
+      <tr><th>What the Error Looks Like</th><th>What It Means</th><th>What To Do</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><em>"Expected to find element… but found 0"</em></td>
+        <td>A heading, button, or text that the test expects is no longer on the page</td>
+        <td>Check the live page. If the content was intentionally changed by the developer, update the test. If it disappeared unexpectedly, it is a bug — raise it.</td>
+      </tr>
+      <tr>
+        <td><em>"Locator resolved to 2 elements"</em> (strict mode violation)</td>
+        <td>The test is matching more than one element — usually because similar text appears in multiple places</td>
+        <td>The test needs to be more specific (e.g. add <code>{ exact: true }</code> or scope to a parent element). Not a website bug — update the test.</td>
+      </tr>
+      <tr>
+        <td><em>"Expected URL to be /contact but was /about"</em></td>
+        <td>A navigation link is pointing to the wrong page</td>
+        <td>Real bug. Raise it to the developer with the route and the link name.</td>
+      </tr>
+      <tr>
+        <td><em>"Timeout exceeded"</em></td>
+        <td>The page or element took too long to load</td>
+        <td>Re-run the test once (<code>npx playwright test --retries 1</code>). If it passes on retry, it was a network blip. If it keeps failing, the site may be slow or down.</td>
+      </tr>
+      <tr>
+        <td>Test tagged <code>[BUG]</code> fails</td>
+        <td>These tests are intentionally written to document known bugs — they are expected to fail</td>
+        <td>No action needed unless the bug has been fixed, in which case remove the <code>[BUG]</code> tag and update the assertion.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Step 3 — Run Just the Failing Test</h3>
+  <pre><span class="comment"># Run a single test file to focus on one area</span>
+npx playwright test tests/step-06-contact/ui.test.js
+
+<span class="comment"># Run with --headed to watch the browser in real time</span>
+npx playwright test tests/step-06-contact/ui.test.js --headed</pre>
+
+  <div class="note-box">
+    <strong>Rule of thumb:</strong> If a test was passing before and now fails after a website update,
+    it found a regression. Raise it. If it was always failing, it may be a test issue — read the
+    error carefully before escalating.
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <h2 id="s10">11. Adding Tests for a New Route</h2>
+
+  <p>
+    When a developer adds a new page to the website, the test suite needs to grow to cover it.
+    Follow these steps:
+  </p>
+
+  <h3>Step 1 — Create the Folder</h3>
+  <pre><span class="comment"># Example: new route /gallery</span>
+mkdir tests/step-07-gallery</pre>
+
+  <h3>Step 2 — Copy the Templates</h3>
+  <pre>cp tests/_template/ui.test.js tests/step-07-gallery/ui.test.js
+cp tests/_template/functional.test.js tests/step-07-gallery/functional.test.js</pre>
+
+  <h3>Step 3 — Replace the Route Placeholder</h3>
+  <p>Open both files and replace every occurrence of <code>ROUTE_HERE</code> with the actual route, e.g. <code>/gallery</code>.</p>
+
+  <h3>Step 4 — Explore the Page with Claude Code</h3>
+  <p>
+    Start Claude Code in the project folder and ask it to explore the new page and write the tests.
+    Claude Code will use the Playwright MCP to navigate to the live page, read its structure, and
+    fill in accurate assertions:
+  </p>
+  <pre><span class="comment"># Start Claude Code</span>
+claude
+
+<span class="comment"># Then in the conversation:</span>
+<span class="str">You: "Test the /gallery page — UI first, then functional. Use the template in tests/step-07-gallery/"</span></pre>
+
+  <h3>Step 5 — Run and Verify</h3>
+  <pre>npx playwright test tests/step-07-gallery/</pre>
+
+  <div class="info-box">
+    <strong>Template is excluded from test runs.</strong> The <code>tests/_template/</code> folder is
+    ignored by the config (<code>testIgnore</code> in <code>playwright.config.js</code>) — so copying
+    the template will not cause placeholder tests to run accidentally.
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <h2 id="s11">12. Glossary</h2>
+
+  <p>Key terms used throughout this document, explained for all team members:</p>
+
+  <table>
+    <thead>
+      <tr><th>Term</th><th>What It Means</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Playwright</strong></td>
+        <td>An open-source browser automation tool made by Microsoft. It controls a real browser (Chrome, Firefox, Safari) to simulate what a user does — clicking, typing, navigating — and checks that the result is correct.</td>
+      </tr>
+      <tr>
+        <td><strong>Claude Code</strong></td>
+        <td>Anthropic's AI assistant that runs in the terminal. In this project, it was used to explore the website, write test files, run them, and fix failures — all through a plain-English conversation.</td>
+      </tr>
+      <tr>
+        <td><strong>MCP (Model Context Protocol)</strong></td>
+        <td>An open standard that lets Claude connect to external tools like a real browser. Without MCP, Claude could only read files. With MCP, Claude can actually open a browser, visit a page, and interact with it.</td>
+      </tr>
+      <tr>
+        <td><strong>ARIA / Accessibility Tree</strong></td>
+        <td>A structured representation of a web page that describes every element by its role (button, link, heading) and label rather than its visual appearance. Screen readers use this — and so does Playwright's MCP server — to understand page content without relying on CSS.</td>
+      </tr>
+      <tr>
+        <td><strong>WCAG</strong></td>
+        <td>Web Content Accessibility Guidelines — an international standard for making websites accessible. In this project, WCAG contrast ratio rules were used to check that text in night mode is readable (minimum ratio of 4.5:1 for normal text).</td>
+      </tr>
+      <tr>
+        <td><strong>TTFB (Time to First Byte)</strong></td>
+        <td>How long the browser waits before it starts receiving data from the server after making a request. A good TTFB is under 200ms. High TTFB means a slow server.</td>
+      </tr>
+      <tr>
+        <td><strong>DOM Content Loaded</strong></td>
+        <td>The point at which the browser has parsed all the HTML and built the page structure — but images and stylesheets may still be loading.</td>
+      </tr>
+      <tr>
+        <td><strong>Fully Loaded</strong></td>
+        <td>The point at which all resources (images, fonts, scripts, stylesheets) on the page have finished loading. This is what the user experiences as "the page is ready".</td>
+      </tr>
+      <tr>
+        <td><strong>UI Test</strong></td>
+        <td>A test that checks what is <em>visible</em> on the page — headings, text content, images, links, section layout. Does not involve clicking or interacting.</td>
+      </tr>
+      <tr>
+        <td><strong>Functional Test</strong></td>
+        <td>A test that checks <em>behaviour</em> — what happens when you click a link, fill a form, toggle a theme, or submit data. Verifies the site works, not just looks right.</td>
+      </tr>
+      <tr>
+        <td><strong>Strict Mode Violation</strong></td>
+        <td>A Playwright error that occurs when a locator (selector) matches more than one element on the page. Playwright refuses to act ambiguously and throws an error — you must make the locator more specific.</td>
+      </tr>
+      <tr>
+        <td><strong>Regression</strong></td>
+        <td>A bug introduced by a change — something that used to work but broke after an update. Automated tests are the fastest way to catch regressions.</td>
+      </tr>
+      <tr>
+        <td><strong>Confluence</strong></td>
+        <td>The team's documentation platform. The QA Test Report and this Process Document are both formatted as HTML files designed to be pasted directly into Confluence pages.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <p>
+      Prepared by QA Team &nbsp;|&nbsp;
+      Tools: Claude Code · Playwright v1.58.2 · Playwright MCP &nbsp;|&nbsp;
+      Project: Avihs Builders Website &nbsp;|&nbsp;
+      Date: March 18, 2026
+    </p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>QA Test Report — Avihs Builders Website</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      color: #172B4D;
+      line-height: 1.6;
+      max-width: 960px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+
+    h1 { font-size: 28px; color: #0052CC; border-bottom: 2px solid #0052CC; padding-bottom: 12px; }
+    h2 { font-size: 20px; color: #172B4D; margin-top: 36px; border-bottom: 1px solid #DFE1E6; padding-bottom: 8px; }
+    h3 { font-size: 16px; color: #344563; margin-top: 24px; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .meta-card {
+      background: #F4F5F7;
+      border-radius: 4px;
+      padding: 12px 16px;
+    }
+    .meta-card .label { font-size: 11px; color: #6B778C; text-transform: uppercase; letter-spacing: 0.05em; }
+    .meta-card .value { font-size: 15px; font-weight: 600; color: #172B4D; margin-top: 4px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 13px;
+    }
+    th {
+      background: #0052CC;
+      color: #fff;
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 600;
+    }
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #DFE1E6;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #F4F5F7; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .pass  { background: #E3FCEF; color: #006644; }
+    .fail  { background: #FFEBE6; color: #BF2600; }
+    .high  { background: #FFEBE6; color: #BF2600; }
+    .medium{ background: #FFF0B3; color: #172B4D; }
+    .low   { background: #E3FCEF; color: #006644; }
+
+    .summary-box {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .stat-card {
+      border-radius: 4px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-card.green  { background: #E3FCEF; border: 1px solid #ABF5D1; }
+    .stat-card.blue   { background: #DEEBFF; border: 1px solid #B3D4FF; }
+    .stat-card.red    { background: #FFEBE6; border: 1px solid #FFBDAD; }
+    .stat-card.yellow { background: #FFF0B3; border: 1px solid #FFE380; }
+    .stat-card .num   { font-size: 32px; font-weight: 700; }
+    .stat-card .lbl   { font-size: 12px; color: #6B778C; margin-top: 4px; }
+
+    .perf-bar-wrap { background: #DFE1E6; border-radius: 4px; height: 14px; margin: 4px 0; overflow: hidden; }
+    .perf-bar      { height: 100%; border-radius: 4px; }
+    .perf-bar.red  { background: #FF5630; }
+    .perf-bar.green{ background: #36B37E; }
+
+    .note {
+      background: #FFFAE6;
+      border-left: 4px solid #FF991F;
+      padding: 10px 14px;
+      border-radius: 0 4px 4px 0;
+      margin: 12px 0;
+      font-size: 13px;
+    }
+    .info {
+      background: #DEEBFF;
+      border-left: 4px solid #0052CC;
+      padding: 10px 14px;
+      border-radius: 0 4px 4px 0;
+      margin: 12px 0;
+      font-size: 13px;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 16px;
+      border-top: 1px solid #DFE1E6;
+      font-size: 12px;
+      color: #6B778C;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>QA Test Report — Avihs Builders Website</h1>
+
+  <div class="meta-grid">
+    <div class="meta-card">
+      <div class="label">Website</div>
+      <div class="value">avihsbuilder.com</div>
+    </div>
+    <div class="meta-card">
+      <div class="label">Test Date</div>
+      <div class="value">March 18, 2026</div>
+    </div>
+    <div class="meta-card">
+      <div class="label">Test Environment</div>
+      <div class="value">Desktop Chrome</div>
+    </div>
+    <div class="meta-card">
+      <div class="label">Tool</div>
+      <div class="value">Playwright v1.58.2</div>
+    </div>
+    <div class="meta-card">
+      <div class="label">Prepared By</div>
+      <div class="value">QA Team</div>
+    </div>
+    <div class="meta-card">
+      <div class="label">Status</div>
+      <div class="value" style="color:#BF2600;">Bugs Found</div>
+    </div>
+  </div>
+
+  <!-- ── EXECUTIVE SUMMARY ── -->
+  <h2>1. Executive Summary</h2>
+  <p>
+    A full UI and functional test was conducted on all six routes of the Avihs Builders website.
+    302 automated tests were executed covering page content, navigation, form interactions,
+    theme toggling, external links, and page load performance.
+    All 302 tests passed. However, <strong>7 bugs</strong> were identified during the process —
+    1 high severity, 4 medium severity, and 2 low severity.
+  </p>
+
+  <div class="summary-box">
+    <div class="stat-card green">
+      <div class="num" style="color:#006644;">302</div>
+      <div class="lbl">Tests Passed</div>
+    </div>
+    <div class="stat-card red">
+      <div class="num" style="color:#BF2600;">1</div>
+      <div class="lbl">High Severity Bug</div>
+    </div>
+    <div class="stat-card yellow">
+      <div class="num" style="color:#172B4D;">4</div>
+      <div class="lbl">Medium Severity Bugs</div>
+    </div>
+    <div class="stat-card blue">
+      <div class="num" style="color:#0052CC;">2</div>
+      <div class="lbl">Low Severity Bugs</div>
+    </div>
+  </div>
+
+  <!-- ── TEST COVERAGE ── -->
+  <h2>2. Test Coverage</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Step</th>
+        <th>Route</th>
+        <th>UI Tests</th>
+        <th>Functional Tests</th>
+        <th>Total</th>
+        <th>Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Step 1</td>
+        <td><code>/</code> &nbsp;Home</td>
+        <td>38</td>
+        <td>22</td>
+        <td>60</td>
+        <td><span class="badge pass">Pass</span></td>
+      </tr>
+      <tr>
+        <td>Step 2</td>
+        <td><code>/about</code> &nbsp;About Us</td>
+        <td>38</td>
+        <td>16</td>
+        <td>54</td>
+        <td><span class="badge pass">Pass</span></td>
+      </tr>
+      <tr>
+        <td>Step 3</td>
+        <td><code>/projects</code> &nbsp;Projects</td>
+        <td>40</td>
+        <td>17</td>
+        <td>57</td>
+        <td><span class="badge pass">Pass</span></td>
+      </tr>
+      <tr>
+        <td>Step 4</td>
+        <td><code>/privacy-policy</code> &nbsp;Privacy Policy</td>
+        <td>24</td>
+        <td>15</td>
+        <td>39</td>
+        <td><span class="badge pass">Pass</span></td>
+      </tr>
+      <tr>
+        <td>Step 5</td>
+        <td><code>/terms</code> &nbsp;Terms &amp; Conditions</td>
+        <td>24</td>
+        <td>15</td>
+        <td>39</td>
+        <td><span class="badge pass">Pass</span></td>
+      </tr>
+      <tr>
+        <td>Step 6</td>
+        <td><code>/contact</code> &nbsp;Contact</td>
+        <td>30</td>
+        <td>23</td>
+        <td>53</td>
+        <td><span class="badge pass">Pass</span></td>
+      </tr>
+      <tr style="font-weight:600; background:#DEEBFF;">
+        <td colspan="2">Total</td>
+        <td>194</td>
+        <td>108</td>
+        <td>302</td>
+        <td><span class="badge pass">All Pass</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>What Was Tested Per Route</h3>
+  <table>
+    <thead>
+      <tr><th>Area</th><th>Details</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>UI Tests</td><td>Page title, navbar links &amp; hrefs, all section headings, body content, images, CTA buttons, footer links, copyright text</td></tr>
+      <tr><td>Functional Tests</td><td>All navigation clicks, theme toggle (day/night), form field input, form validation, external links (Google Maps, tel:, mailto:), footer navigation</td></tr>
+      <tr><td>Performance</td><td>Landing page load time using browser Navigation Timing API</td></tr>
+      <tr><td>Fonts</td><td>Verified font families and load status on all elements</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ── BUGS ── -->
+  <h2>3. Bugs Found</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Page</th>
+        <th>Bug Description</th>
+        <th>Severity</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><code>/privacy-policy</code><br/><code>/terms</code></td>
+        <td>
+          <strong>Night mode contrast failure</strong><br/>
+          When the day/night theme toggle is switched to night mode on legal pages,
+          the text colour turns white but the content section background remains light/cream.
+          This makes all page content nearly unreadable. The issue does not occur on
+          <code>/</code>, <code>/about</code>, or <code>/projects</code> — those pages
+          handle night mode correctly. The night mode CSS is not applied to the content
+          wrapper element on legal pages.
+        </td>
+        <td><span class="badge high">High</span></td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><code>/contact</code></td>
+        <td>
+          <strong>Wrong page &lt;title&gt; tag</strong><br/>
+          The page title is <em>"Avihs Builders — Premium Plots in Angul, Odisha"</em> —
+          identical to the home page. Every other route follows the pattern
+          <em>"Page Name | Avihs Builders"</em> (e.g. "About Us | Avihs Builders").
+          This affects browser tab display, browser history, bookmarks, and SEO.
+        </td>
+        <td><span class="badge medium">Medium</span></td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><code>/contact</code></td>
+        <td>
+          <strong>Wrong email domain in contact info</strong><br/>
+          The displayed email address and mailto link read <code>info@avihsbuilders.com</code>
+          (with an 's'). The actual website domain is <code>avihsbuilder.com</code> (without 's').
+          Enquiries sent to this address may not be received.
+        </td>
+        <td><span class="badge medium">Medium</span></td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><code>/terms</code></td>
+        <td>
+          <strong>Wrong domain name in Terms copy</strong><br/>
+          The "Use of Website" section reads <em>"By accessing avihsbuilders.com…"</em>
+          but the actual domain is <code>avihsbuilder.com</code>. Same typo pattern as Bug #3.
+        </td>
+        <td><span class="badge medium">Medium</span></td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Landing Page <code>/</code></td>
+        <td>
+          <strong>Page load time exceeds 1 second</strong><br/>
+          Measured using the browser Navigation Timing API. The landing page takes
+          approximately 2 seconds to fully load (load event end), well above the 1-second
+          target. TTFB is acceptable (~200ms) so the bottleneck is asset loading
+          (JS bundles, images). This is made worse by Bug #6 below.
+        </td>
+        <td><span class="badge medium">Medium</span></td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>All Pages</td>
+        <td>
+          <strong>&lt;link rel=preload&gt; missing valid <code>as</code> attribute</strong><br/>
+          A preload directive in the page head is missing the required <code>as</code> attribute,
+          causing browsers to ignore the preload entirely. Console warning on every page:
+          <em>"&lt;link rel=preload&gt; must have a valid as attribute"</em>.
+          This defeats the intended performance optimisation and contributes to the slow load time.
+        </td>
+        <td><span class="badge low">Low</span></td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td>All Pages</td>
+        <td>
+          <strong>favicon.ico returns 404</strong><br/>
+          No favicon file exists at the site root. Every page load generates a
+          404 error in the browser console. Results in no tab icon being shown
+          and a minor negative SEO signal.
+        </td>
+        <td><span class="badge low">Low</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ── PERFORMANCE ── -->
+  <h2>4. Performance — Landing Page Load Time</h2>
+
+  <div class="note">
+    Measured using the browser's Navigation Timing API (<code>PerformanceNavigationTiming</code>)
+    — the same source browsers use internally. Simulates a user typing the URL and hitting Enter.
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Metric</th><th>Result</th><th>Target</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Time to First Byte (TTFB)</td>
+        <td>~200ms</td>
+        <td>—</td>
+        <td><span class="badge pass">Good</span></td>
+      </tr>
+      <tr>
+        <td>DOM Content Loaded</td>
+        <td>~977ms</td>
+        <td>—</td>
+        <td><span class="badge pass">Acceptable</span></td>
+      </tr>
+      <tr>
+        <td>Fully Loaded (load event)</td>
+        <td>~2000ms</td>
+        <td>&lt; 1000ms</td>
+        <td><span class="badge fail">Fail</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Visual breakdown</h3>
+  <p style="font-size:12px; color:#6B778C;">Each bar represents time relative to 2000ms total</p>
+
+  <table style="font-size:13px;">
+    <tbody>
+      <tr>
+        <td style="width:180px;">TTFB (~200ms)</td>
+        <td><div class="perf-bar-wrap"><div class="perf-bar green" style="width:10%"></div></div></td>
+      </tr>
+      <tr>
+        <td>DOM Ready (~977ms)</td>
+        <td><div class="perf-bar-wrap"><div class="perf-bar green" style="width:49%"></div></div></td>
+      </tr>
+      <tr>
+        <td>Fully Loaded (~2000ms)</td>
+        <td><div class="perf-bar-wrap"><div class="perf-bar red" style="width:100%"></div></div></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ── FONTS ── -->
+  <h2>5. Font Verification</h2>
+
+  <div class="info">
+    Fonts were verified using <code>getComputedStyle()</code> and <code>document.fonts.status</code>
+    on the live page. All fonts loaded successfully with no fallback fonts in use.
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Element</th><th>Expected Font</th><th>Computed Font</th><th>Weight</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>H1, H2 Headings</td>
+        <td>Cormorant Garamond</td>
+        <td>Cormorant Garamond, Georgia, serif</td>
+        <td>300</td>
+        <td><span class="badge pass">Pass</span></td>
+      </tr>
+      <tr>
+        <td>Body text (p)</td>
+        <td>Inter</td>
+        <td>Inter, sans-serif</td>
+        <td>400</td>
+        <td><span class="badge pass">Pass</span></td>
+      </tr>
+      <tr>
+        <td>Navigation links</td>
+        <td>Inter</td>
+        <td>Inter, sans-serif</td>
+        <td>400</td>
+        <td><span class="badge pass">Pass</span></td>
+      </tr>
+      <tr>
+        <td>document.fonts.status</td>
+        <td>loaded</td>
+        <td>loaded</td>
+        <td>—</td>
+        <td><span class="badge pass">Pass</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ── RECOMMENDED ACTIONS ── -->
+  <h2>6. Recommended Actions</h2>
+
+  <table>
+    <thead>
+      <tr><th>Priority</th><th>Action</th><th>Owner</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge high">High</span></td>
+        <td>Fix night mode CSS on <code>/privacy-policy</code> and <code>/terms</code> — ensure the content wrapper background switches correctly when <code>data-theme="night"</code></td>
+        <td>Developer</td>
+      </tr>
+      <tr>
+        <td><span class="badge medium">Medium</span></td>
+        <td>Update <code>&lt;title&gt;</code> tag on <code>/contact</code> to <em>"Contact | Avihs Builders"</em></td>
+        <td>Developer</td>
+      </tr>
+      <tr>
+        <td><span class="badge medium">Medium</span></td>
+        <td>Correct email address on <code>/contact</code> to <code>info@avihsbuilder.com</code></td>
+        <td>Developer</td>
+      </tr>
+      <tr>
+        <td><span class="badge medium">Medium</span></td>
+        <td>Fix domain name typo in Terms &amp; Conditions copy — change <code>avihsbuilders.com</code> to <code>avihsbuilder.com</code></td>
+        <td>Content / Developer</td>
+      </tr>
+      <tr>
+        <td><span class="badge medium">Medium</span></td>
+        <td>Investigate and optimise asset loading to bring fully loaded time under 1 second — review JS bundle sizes and image optimisation</td>
+        <td>Developer</td>
+      </tr>
+      <tr>
+        <td><span class="badge low">Low</span></td>
+        <td>Fix <code>&lt;link rel=preload&gt;</code> — add the missing <code>as</code> attribute to enable proper browser preloading</td>
+        <td>Developer</td>
+      </tr>
+      <tr>
+        <td><span class="badge low">Low</span></td>
+        <td>Add a <code>favicon.ico</code> (and ideally a <code>favicon.svg</code>) to the site root</td>
+        <td>Developer / Designer</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <p>
+      Generated by QA Automation &nbsp;|&nbsp; Tool: Playwright v1.58.2 &nbsp;|&nbsp;
+      Test scripts location: <code>Desktop/Avihs Builders Official/tests/</code> &nbsp;|&nbsp;
+      Date: March 18, 2026
+    </p>
+  </footer>
+
+</body>
+</html>
