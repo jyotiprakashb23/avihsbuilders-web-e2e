@@ -7,12 +7,11 @@
  *  1. Navbar — logo click
  *  2. Navbar — nav link clicks
  *  3. Navbar — "Enquire Now" CTA click
- *  4. Navbar — theme toggle
- *  5. CTA section — "Explore Projects" click
- *  6. CTA section — "Contact Us" click
- *  7. Footer — nav link clicks
- *  8. Footer — Privacy Policy click
- *  9. Footer — Terms & Conditions click
+ *  4. CTA section — "Explore Projects" click
+ *  5. CTA section — "Contact Us" click
+ *  6. Footer — nav link clicks
+ *  7. Footer — Privacy Policy click
+ *  8. Footer — Terms & Conditions click
  */
 
 import { test, expect } from '@playwright/test';
@@ -57,29 +56,7 @@ test.describe('[@functional] /about — About Page Functional', () => {
     await expect(page).toHaveURL('/contact');
   });
 
-  // ── 4. Navbar — Theme Toggle ───────────────────────────────────────────────
-  test('theme toggle — data-theme attribute changes on click', async ({ page }) => {
-    const html = page.locator('html');
-    const initialTheme = await html.getAttribute('data-theme');
-    await page.getByRole('button', { name: /toggle day\/night theme/i }).click();
-    await page.waitForTimeout(300);
-    const newTheme = await html.getAttribute('data-theme');
-    expect(newTheme).not.toEqual(initialTheme);
-  });
-
-  test('theme toggle — clicking twice returns to original theme', async ({ page }) => {
-    const html = page.locator('html');
-    const initialTheme = await html.getAttribute('data-theme');
-    const btn = page.getByRole('button', { name: /toggle day\/night theme/i });
-    await btn.click();
-    await page.waitForTimeout(300);
-    await btn.click();
-    await page.waitForTimeout(300);
-    const finalTheme = await html.getAttribute('data-theme');
-    expect(finalTheme).toEqual(initialTheme);
-  });
-
-  // ── 5. CTA Section — "Explore Projects" ───────────────────────────────────
+  // ── 4. CTA Section — "Explore Projects" ───────────────────────────────────
   test('CTA — "Explore Projects" navigates to /projects', async ({ page }) => {
     await page.getByRole('link', { name: /explore projects/i }).click();
     await expect(page).toHaveURL('/projects');

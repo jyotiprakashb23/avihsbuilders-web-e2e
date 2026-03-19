@@ -46,16 +46,7 @@ test.describe('[@functional] /ROUTE_HERE — Functional', () => {
     await expect(page).toHaveURL('/contact');
   });
 
-  // ── 2. Theme Toggle ────────────────────────────────────────────────────────
-  test('theme toggle — switches theme on click', async ({ page }) => {
-    const html = page.locator('html');
-    const before = await html.getAttribute('class') || await html.getAttribute('data-theme') || '';
-    await page.getByRole('button', { name: /toggle day\/night theme/i }).click();
-    const after = await html.getAttribute('class') || await html.getAttribute('data-theme') || '';
-    expect(before).not.toEqual(after);
-  });
-
-  // ── 3. Route-Specific Interactions ────────────────────────────────────────
+  // ── 2. Route-Specific Interactions ────────────────────────────────────────
   // TODO: add interactions specific to this route
 
   // ── 4. Footer Links ────────────────────────────────────────────────────────

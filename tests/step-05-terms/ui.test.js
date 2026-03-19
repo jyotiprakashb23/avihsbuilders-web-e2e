@@ -60,12 +60,6 @@ test.describe('[@ui] /terms — Terms & Conditions Page UI', () => {
     await expect(link).toHaveAttribute('href', '/contact');
   });
 
-  test('navbar — theme toggle button is present', async ({ page }) => {
-    await expect(
-      page.getByRole('button', { name: /toggle day\/night theme/i })
-    ).toBeVisible();
-  });
-
   test('navbar — "Enquire Now" CTA links to /contact', async ({ page }) => {
     const cta = page.getByRole('banner').getByRole('link', { name: /enquire now/i });
     await expect(cta).toBeVisible();

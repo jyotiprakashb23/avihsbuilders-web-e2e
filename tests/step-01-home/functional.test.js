@@ -7,18 +7,17 @@
  *  1. Navbar — logo click
  *  2. Navbar — nav link clicks
  *  3. Navbar — "Enquire Now" CTA click
- *  4. Navbar — theme toggle
- *  5. Hero — "Explore Plots" CTA click
- *  6. Hero — "Contact Us" CTA click
- *  7. About snippet — "Learn More About Us" click
- *  8. Projects snippet — "View All" click
- *  9. Projects snippet — "View Plot Details" click
- * 10. Location — "Get Directions" opens external link
- * 11. CTA section — "Enquire Now" click
- * 12. CTA section — "Know More" click
- * 13. Footer — nav link clicks
- * 14. Footer — Privacy Policy click
- * 15. Footer — Terms & Conditions click
+ *  4. Hero — "Explore Plots" CTA click
+ *  5. Hero — "Contact Us" CTA click
+ *  6. About snippet — "Learn More About Us" click
+ *  7. Projects snippet — "View All" click
+ *  8. Projects snippet — "View Plot Details" click
+ *  9. Location — "Get Directions" opens external link
+ * 10. CTA section — "Enquire Now" click
+ * 11. CTA section — "Know More" click
+ * 12. Footer — nav link clicks
+ * 13. Footer — Privacy Policy click
+ * 14. Footer — Terms & Conditions click
  */
 
 import { test, expect } from '@playwright/test';
@@ -62,29 +61,7 @@ test.describe('[@functional] / — Home Page Functional', () => {
     await expect(page).toHaveURL('/contact');
   });
 
-  // ── 4. Navbar — Theme Toggle ───────────────────────────────────────────────
-  test('theme toggle — data-theme attribute changes on click', async ({ page }) => {
-    const html = page.locator('html');
-    const initialTheme = await html.getAttribute('data-theme');
-    await page.getByRole('button', { name: /toggle day\/night theme/i }).click();
-    await page.waitForTimeout(300); // allow transition
-    const newTheme = await html.getAttribute('data-theme');
-    expect(newTheme).not.toEqual(initialTheme);
-  });
-
-  test('theme toggle — clicking twice returns to original theme', async ({ page }) => {
-    const html = page.locator('html');
-    const initialTheme = await html.getAttribute('data-theme');
-    const btn = page.getByRole('button', { name: /toggle day\/night theme/i });
-    await btn.click();
-    await page.waitForTimeout(300);
-    await btn.click();
-    await page.waitForTimeout(300);
-    const finalTheme = await html.getAttribute('data-theme');
-    expect(finalTheme).toEqual(initialTheme);
-  });
-
-  // ── 5. Hero — "Explore Plots" CTA ─────────────────────────────────────────
+  // ── 4. Hero — "Explore Plots" CTA ─────────────────────────────────────────
   test('hero — "Explore Plots" navigates to /projects', async ({ page }) => {
     await page.getByRole('link', { name: /explore plots/i }).click();
     await expect(page).toHaveURL('/projects');

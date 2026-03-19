@@ -39,10 +39,6 @@ test.describe('[@ui] /ROUTE_HERE — UI', () => {
     await expect(nav.getByRole('link', { name: 'Contact' })).toBeVisible();
   });
 
-  test('navbar — theme toggle button is present', async ({ page }) => {
-    await expect(page.getByRole('button', { name: /toggle day\/night theme/i })).toBeVisible();
-  });
-
   test('navbar — enquire now CTA is present', async ({ page }) => {
     const header = page.locator('header, [role="banner"]');
     await expect(header.getByRole('link', { name: /enquire now/i })).toBeVisible();

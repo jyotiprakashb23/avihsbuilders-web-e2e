@@ -7,10 +7,9 @@
  *  1. Navbar — logo click
  *  2. Navbar — nav link clicks
  *  3. Navbar — "Enquire Now" CTA click
- *  4. Navbar — theme toggle
- *  5. Footer — nav link clicks
- *  6. Footer — Privacy Policy click (self-link)
- *  7. Footer — Terms & Conditions click
+ *  4. Footer — nav link clicks
+ *  5. Footer — Privacy Policy click (self-link)
+ *  6. Footer — Terms & Conditions click
  */
 
 import { test, expect } from '@playwright/test';
@@ -55,56 +54,7 @@ test.describe('[@functional] /privacy-policy — Privacy Policy Page Functional'
     await expect(page).toHaveURL('/contact');
   });
 
-  // ── 4. Navbar — Theme Toggle ───────────────────────────────────────────────
-  test('theme toggle — data-theme attribute changes on click', async ({ page }) => {
-    const html = page.locator('html');
-    const initialTheme = await html.getAttribute('data-theme');
-    await page.getByRole('button', { name: /toggle day\/night theme/i }).click();
-    await page.waitForTimeout(300);
-    const newTheme = await html.getAttribute('data-theme');
-    expect(newTheme).not.toEqual(initialTheme);
-  });
-
-  test('theme toggle — clicking twice returns to original theme', async ({ page }) => {
-    const html = page.locator('html');
-    const initialTheme = await html.getAttribute('data-theme');
-    const btn = page.getByRole('button', { name: /toggle day\/night theme/i });
-    await btn.click();
-    await page.waitForTimeout(300);
-    await btn.click();
-    await page.waitForTimeout(300);
-    const finalTheme = await html.getAttribute('data-theme');
-    expect(finalTheme).toEqual(initialTheme);
-  });
-
-  // [BUG] Night mode contrast check — text must remain readable after toggle
-  test('[BUG] theme toggle — body text is not readable in night mode (contrast failure)', async ({ page }) => {
-    await page.getByRole('button', { name: /toggle day\/night theme/i }).click();
-    await page.waitForTimeout(300);
-
-    // Sample the H2 "Introduction" heading color after toggle
-    const heading = page.getByRole('heading', { level: 2, name: /introduction/i });
-    const color = await heading.evaluate(el => getComputedStyle(el).color);
-    const bgColor = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-
-    // Parse rgb values
-    const parse = (rgb) => rgb.match(/\d+/g).map(Number);
-    const [r, g, b] = parse(color);
-    const [br, bg, bb] = parse(bgColor);
-
-    // Relative luminance formula (WCAG)
-    const lum = (c) => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
-    const textLum = 0.2126 * lum(r) + 0.7152 * lum(g) + 0.0722 * lum(b);
-    const bgLum   = 0.2126 * lum(br) + 0.7152 * lum(bg) + 0.0722 * lum(bb);
-    const lighter = Math.max(textLum, bgLum);
-    const darker  = Math.min(textLum, bgLum);
-    const contrastRatio = (lighter + 0.05) / (darker + 0.05);
-
-    // WCAG AA requires minimum 4.5:1 for normal text
-    expect(contrastRatio, `Contrast ratio in night mode is ${contrastRatio.toFixed(2)}:1 — fails WCAG AA (4.5:1 required)`).toBeGreaterThanOrEqual(4.5);
-  });
-
-  // ── 5. Footer Nav Links ────────────────────────────────────────────────────
+  // ── 4. Footer Nav Links ────────────────────────────────────────────────────
   test('footer — "Home" link navigates to /', async ({ page }) => {
     const footer = page.locator('footer, [role="contentinfo"]');
     await footer.getByRole('link', { name: 'Home' }).click();

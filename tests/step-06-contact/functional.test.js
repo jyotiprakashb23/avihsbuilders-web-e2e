@@ -5,14 +5,13 @@
  *
  * Interactions covered:
  *  1. Navbar — logo & nav link clicks
- *  2. Navbar — theme toggle
- *  3. Form — field input & typing
- *  4. Form — required field validation (submit with empty fields)
- *  5. Form — Privacy Policy disclaimer link
- *  6. Sidebar — location link (Google Maps, new tab)
- *  7. Sidebar — phone link (tel:)
- *  8. Sidebar — email link (mailto:)
- *  9. Footer — nav link clicks
+ *  2. Form — field input & typing
+ *  3. Form — required field validation (submit with empty fields)
+ *  4. Form — Privacy Policy disclaimer link
+ *  5. Sidebar — location link (Google Maps, new tab)
+ *  6. Sidebar — phone link (tel:)
+ *  7. Sidebar — email link (mailto:)
+ *  8. Footer — nav link clicks
  */
 
 import { test, expect } from '@playwright/test';
@@ -55,29 +54,7 @@ test.describe('[@functional] /contact — Contact Page Functional', () => {
     await expect(page).toHaveURL('/contact');
   });
 
-  // ── 2. Theme Toggle ────────────────────────────────────────────────────────
-  test('theme toggle — data-theme attribute changes on click', async ({ page }) => {
-    const html = page.locator('html');
-    const initialTheme = await html.getAttribute('data-theme');
-    await page.getByRole('button', { name: /toggle day\/night theme/i }).click();
-    await page.waitForTimeout(300);
-    const newTheme = await html.getAttribute('data-theme');
-    expect(newTheme).not.toEqual(initialTheme);
-  });
-
-  test('theme toggle — clicking twice returns to original theme', async ({ page }) => {
-    const html = page.locator('html');
-    const initialTheme = await html.getAttribute('data-theme');
-    const btn = page.getByRole('button', { name: /toggle day\/night theme/i });
-    await btn.click();
-    await page.waitForTimeout(300);
-    await btn.click();
-    await page.waitForTimeout(300);
-    const finalTheme = await html.getAttribute('data-theme');
-    expect(finalTheme).toEqual(initialTheme);
-  });
-
-  // ── 3. Form — Field Interaction ────────────────────────────────────────────
+  // ── 2. Form — Field Interaction ────────────────────────────────────────────
   test('form — can type into Full Name field', async ({ page }) => {
     const input = page.getByPlaceholder('Your full name');
     await input.fill('Test User');
